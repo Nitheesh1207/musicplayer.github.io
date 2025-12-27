@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibrant Music Player</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    .player-container {
+      background: rgba(0,0,0,0.7);
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .player-container h1 {
+      text-align: center;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .song-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .song-item {
+      background: rgba(255,255,255,0.1);
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .song-item:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .song-item span {
+      flex: 1;
+      padding-right: 10px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 15px;
+      outline: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Vibrant buttons */
+    .play-btn {
+      background: linear-gradient(45deg, #ff6a00, #ee0979);
+      border: none;
+      padding: 8px 12px;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="player-container">
+    <h1>Top English Songs 🎵</h1>
+    <ul class="song-list">
+      <li class="song-item">
+        <span>Flowers - Miley Cyrus</span>
+        <button class="play-btn" onclick="playSong('flowers.mp3')">Play</button>
+      </li>
+      <li class="song-item">
+        <span>Anti-Hero - Taylor Swift</span>
+        <button class="play-btn" onclick="playSong('anti-hero.mp3')">Play</button>
+      </li>
+      <li class="song-item">
+        <span>As It Was - Harry Styles</span>
+        <button class="play-btn" onclick="playSong('as-it-was.mp3')">Play</button>
+      </li>
+      <li class="song-item">
+        <span>Calm Down - Rema & Selena Gomez</span>
+        <button class="play-btn" onclick="playSong('calm-down.mp3')">Play</button>
+      </li>
+      <li class="song-item">
+        <span>Unholy - Sam Smith & Kim Petras</span>
+        <button class="play-btn" onclick="playSong('unholy.mp3')">Play</button>
+      </li>
+    </ul>
+
+    <audio id="audioPlayer" controls>
+      <source src="" type="audio/mp3">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    const audioPlayer = document.getElementById('audioPlayer');
+
+    function playSong(fileName) {
+      audioPlayer.src = fileName;
+      audioPlayer.play();
+    }
+  </script>
+
+</body>
+</html>
